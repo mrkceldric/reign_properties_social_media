@@ -1,0 +1,1235 @@
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+
+  :root {
+    --reign-gold: #b49659;
+    --reign-dark: #021935;
+    --reign-cream: #f8f5ef;
+    --athena-color: #7b5ea7;
+    --athena-light: #ede8f4;
+    --brisa-color: #2e7d88;
+    --brisa-light: #e3f2f4;
+    --edu-color: #b0490f;
+    --edu-light: #fdf0e8;
+    --tag-h: 22px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body,
+  .cal-wrap {
+    font-family: "Montserrat", sans-serif;
+    background: transparent;
+    color: var(--reign-dark);
+  }
+
+  .cal-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 0 32px;
+  }
+
+  /* HEADER */
+  .brand-header {
+    background: var(--reign-dark);
+    padding: 28px 36px 20px;
+    text-align: center;
+    position: relative;
+  }
+  .brand-header::after {
+    content: "";
+    display: block;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--reign-gold),
+      transparent
+    );
+    margin-top: 18px;
+  }
+  .brand-title {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    color: var(--reign-gold);
+    text-transform: uppercase;
+  }
+  .brand-sub {
+    font-family: "Montserrat", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: #888;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .brand-month {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--reign-gold);
+    letter-spacing: 3px;
+    margin-top: 4px;
+    opacity: 0.8;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 20px;
+    padding: 14px 36px;
+    background: #f2edde;
+    border-bottom: 1px solid #e0d8c4;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #555;
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  /* WEEKS */
+  .weeks {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .week-block {
+    margin-top: 24px;
+  }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .week-label {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--reign-dark);
+    letter-spacing: 1px;
+  }
+  .week-dates {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    color: #999;
+    text-transform: uppercase;
+  }
+  .week-property-badge {
+    margin-left: auto;
+    padding: 4px 14px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .badge-athena {
+    background: var(--athena-light);
+    color: var(--athena-color);
+    border: 1px solid #c8b8e0;
+  }
+  .badge-brisa {
+    background: var(--brisa-light);
+    color: var(--brisa-color);
+    border: 1px solid #b0d8de;
+  }
+
+  .week-divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--reign-gold), transparent);
+    margin-bottom: 14px;
+    opacity: 0.4;
+  }
+
+  /* POST CARDS GRID */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+  }
+
+  .post-card {
+    border-radius: 10px;
+    border: 1px solid #e8e2d6;
+    overflow: hidden;
+    background: #fff;
+    transition: box-shadow 0.2s;
+  }
+  .post-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .post-card-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #f0eae0;
+  }
+
+  .post-type-bar {
+    width: 4px;
+    height: 36px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .bar-athena {
+    background: var(--athena-color);
+  }
+  .bar-brisa {
+    background: var(--brisa-color);
+  }
+  .bar-edu {
+    background: var(--edu-color);
+  }
+  .bar-cover {
+    background: var(--reign-gold);
+  }
+
+  .post-day-time {
+    flex: 1;
+  }
+  .post-day {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--reign-dark);
+    line-height: 1.2;
+  }
+  .post-time {
+    font-size: 10px;
+    font-weight: 500;
+    color: #aaa;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  .post-tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 100px;
+  }
+  .tag-property {
+    background: var(--athena-light);
+    color: var(--athena-color);
+  }
+  .tag-brisa-prop {
+    background: var(--brisa-light);
+    color: var(--brisa-color);
+  }
+  .tag-edu {
+    background: var(--edu-light);
+    color: var(--edu-color);
+  }
+  .tag-cover {
+    background: #fff8e7;
+    color: #9a7b1a;
+  }
+  .tag-loc {
+    background: #eaf4e8;
+    color: #2e6b3a;
+  }
+  .tag-appt {
+    background: #e8eef8;
+    color: #2c4a8a;
+  }
+  .tag-faq {
+    background: #f5e8f0;
+    color: #7a2b5e;
+  }
+
+  .post-card-body {
+    padding: 10px 12px 12px;
+  }
+  .post-title {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.4;
+    margin-bottom: 5px;
+  }
+  .post-desc {
+    font-size: 10.5px;
+    font-weight: 400;
+    color: #888;
+    line-height: 1.5;
+  }
+
+  /* SPECIAL: cover update card */
+  .post-card.cover-card .post-card-top {
+    background: #fff8e7;
+  }
+
+  /* Placeholder note */
+  .cover-note {
+    font-size: 10px;
+    color: #bba06a;
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  /* Footer */
+  .cal-footer {
+    margin: 28px 20px 0;
+    padding: 16px 24px;
+    background: var(--reign-dark);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-brand {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: var(--reign-gold);
+    text-transform: uppercase;
+  }
+  .footer-note {
+    font-size: 10px;
+    color: #666;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  @media (max-width: 500px) {
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+    .brand-title {
+      font-size: 30px;
+    }
+    .legend {
+      gap: 12px;
+    }
+  }
+
+  /* MEDIA COLLAPSIBLE */
+  .media-collapse {
+    margin-top: 12px;
+    font-size: 11px;
+    border: 1px solid #e8e2d6;
+    border-radius: 6px;
+    background: #fdfcfe;
+  }
+  .media-collapse summary {
+    padding: 8px 10px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #555;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .media-collapse summary::-webkit-details-marker {
+    display: none;
+  }
+  .media-collapse summary::after {
+    content: "▼";
+    font-size: 9px;
+    color: #aaa;
+  }
+  .media-collapse[open] summary::after {
+    content: "▲";
+  }
+  .media-placeholder {
+    padding: 10px;
+    text-align: center;
+    background: #fdfcfe;
+    border-top: 1px solid #e8e2d6;
+    border-radius: 0 0 6px 6px;
+  }
+
+  /* MEDIA UPLOAD BUTTON (LABEL) */
+  .media-btn {
+    background: #fcfbfa;
+    border: 1px dashed #c0a775;
+    color: #9a7b1a;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    user-select: none;
+  }
+  .media-btn:hover {
+    background: #fff8e7;
+    border-color: var(--reign-gold);
+    color: var(--reign-gold);
+  }
+  .media-btn::before {
+    content: "+";
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  /* DYNAMIC PREVIEW STYLING */
+  .media-preview-container {
+    margin-top: 10px;
+  }
+  .media-preview-container img,
+  .media-preview-container video {
+    max-width: 100%;
+    border-radius: 4px;
+    border: 1px solid #e8e2d6;
+  }
+  .media-preview-container img {
+    cursor: zoom-in; /* Indicates it can be clicked to enlarge */
+  }
+
+  /* STATUS CHECKBOXES */
+  .status-checks {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #e8e2d6;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .status-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #444;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .status-label input[type="checkbox"] {
+    accent-color: var(--reign-gold);
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+  }
+
+  /* IMAGE VIEWER MODAL (NEW) */
+  .viewer-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .viewer-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10000;
+    transition: 0.2s ease;
+  }
+  .viewer-close:hover {
+    color: var(--reign-gold);
+  }
+  .viewer-img-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .viewer-content {
+    max-width: 90%;
+    max-height: 90vh;
+    cursor: grab;
+    transition: transform 0.1s ease-out; /* Smooth zooming */
+    user-select: none;
+  }
+  .viewer-content:active {
+    cursor: grabbing;
+  }
+</style>
+
+<div class="cal-wrap">
+  <div class="brand-header">
+    <div class="brand-title">REIGN</div>
+    <div class="brand-sub">Real Estate &bull; Social Media Management</div>
+    <div class="brand-month">April 2026 Content Calendar</div>
+    <style>
+      /* MODAL */
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+      }
+
+      .modal-content {
+        background: #fff;
+        width: 90%;
+        max-width: 420px;
+        border-radius: 12px;
+        padding: 20px;
+        position: relative;
+        animation: fadeIn 0.2s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 10px;
+        right: 14px;
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      /* CHECKBOX GROUP */
+      .approval-group {
+        margin-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .approval-group label {
+        font-size: 12px;
+        cursor: pointer;
+      }
+    </style>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-dot" style="background: var(--athena-color)"></div>
+      Athena
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background: var(--brisa-color)"></div>
+      Brisa
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background: var(--edu-color)"></div>
+      Educational
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background: var(--reign-gold)"></div>
+      Admin / Cover
+    </div>
+  </div>
+
+  <div class="weeks">
+    <div class="week-block">
+      <div class="week-header">
+        <div>
+          <div class="week-label">Week 1</div>
+          <div class="week-dates">April 6 – 12, 2026</div>
+        </div>
+        <div class="week-property-badge badge-athena">Athena</div>
+      </div>
+      <div class="week-divider"></div>
+      <div class="posts-grid">
+        <div class="post-card cover-card">
+          <div class="post-card-top">
+            <div class="post-type-bar bar-cover"></div>
+            <div class="post-day-time">
+              <div class="post-day">Tuesday, Apr 7</div>
+              <div class="post-time">All Day</div>
+            </div>
+            <div class="post-tag tag-cover">Cover</div>
+          </div>
+          <div class="post-card-body">
+            <div class="post-title">Update Timeline Cover</div>
+            <div class="post-desc">
+              Refresh Facebook/social timeline cover photo for the week.
+            </div>
+            <details class="media-collapse">
+              <summary>View Media</summary>
+              <div class="media-placeholder">
+                <label class="media-btn">
+                  <input type="file" accept="image/*, video/*" style="display: none;" class="media-upload-input" />
+                  Add Image / Video
+                </label>
+                <div class="media-preview-container"></div>
+              </div>
+            </details>
+            <div class="status-checks">
+              <label class="status-label"><input type="checkbox"> Approve</label>
+              <label class="status-label"><input type="checkbox"> Need Changes</label>
+              <label class="status-label"><input type="checkbox"> Rejected</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-card-top">
+            <div class="post-type-bar bar-athena"></div>
+            <div class="post-day-time">
+              <div class="post-day">Wednesday, Apr 8</div>
+              <div class="post-time">6:00 AM</div>
+            </div>
+            <div class="post-tag tag-property">Athena</div>
+          </div>
+          <div class="post-card-body">
+            <div class="post-title">Features of Athena</div>
+            <div class="post-desc">
+              Highlight key unit features, amenities, and selling points.
+            </div>
+            <details class="media-collapse">
+              <summary>View Media</summary>
+              <div class="media-placeholder">
+                <label class="media-btn">
+                  <input type="file" accept="image/*, video/*" style="display: none;" class="media-upload-input" />
+                  Add Image / Video
+                </label>
+                <div class="media-preview-container"></div>
+              </div>
+            </details>
+            <div class="status-checks">
+              <label class="status-label"><input type="checkbox"> Approve</label>
+              <label class="status-label"><input type="checkbox"> Need Changes</label>
+              <label class="status-label"><input type="checkbox"> Rejected</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-card-top">
+            <div class="post-type-bar bar-athena"></div>
+            <div class="post-day-time">
+              <div class="post-day">Thursday, Apr 9</div>
+              <div class="post-time">6:00 AM</div>
+            </div>
+            <div class="post-tag tag-loc">Location</div>
+          </div>
+          <div class="post-card-body">
+            <div class="post-title">
+              Vicinity Map/Location + Announce Virtual Tour
+            </div>
+            <div class="post-desc">
+              Post location highlights. Add info about Athena's virtual tour.
+            </div>
+            <details class="media-collapse">
+              <summary>View Media</summary>
+              <div class="media-placeholder">
+                <label class="media-btn">
+                  <input type="file" accept="image/*, video/*" style="display: none;" class="media-upload-input" />
+                  Add Image / Video
+                </label>
+                <div class="media-preview-container"></div>
+              </div>
+            </details>
+            <div class="status-checks">
+              <label class="status-label"><input type="checkbox"> Approve</label>
+              <label class="status-label"><input type="checkbox"> Need Changes</label>
+              <label class="status-label"><input type="checkbox"> Rejected</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-card-top">
+            <div class="post-type-bar bar-edu"></div>
+            <div class="post-day-time">
+              <div class="post-day">Friday, Apr 10</div>
+              <div class="post-time">5:00 PM</div>
+            </div>
+            <div class="post-tag tag-edu">Educate</div>
+          </div>
+          <div class="post-card-body">
+            <div class="post-title">Good vs. Bad Investment</div>
+            <div class="post-desc">
+              What makes a real estate investment worthwhile — and what to
+              avoid.
+            </div>
+            <details class="media-collapse">
+              <summary>View Media</summary>
+              <div class="media-placeholder">
+                <label class="media-btn">
+                  <input type="file" accept="image/*, video/*" style="display: none;" class="media-upload-input" />
+                  Add Image / Video
+                </label>
+                <div class="media-preview-container"></div>
+              </div>
+            </details>
+            <div class="status-checks">
+              <label class="status-label"><input type="checkbox"> Approve</label>
+              <label class="status-label"><input type="checkbox"> Need Changes</label>
+              <label class="status-label"><input type="checkbox"> Rejected</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-card-top">
+            <div class="post-type-bar bar-edu"></div>
+            <div class="post-day-time">
+              <div class="post-day">Saturday, Apr 11</div>
+              <div class="post-time">9:00 AM</div>
+            </div>
+            <div class="post-tag tag-edu">Educate</div>
+          </div>
+          <div class="post-card-body">
+            <div class="post-title">What is RFO?</div>
+            <div class="post-desc">
+              Explain Ready-for-Occupancy units — benefits for first-time
+              buyers.
+            </div>
+            <details class="media-collapse">
+              <summary>View Media</summary>
+              <div class="media-placeholder">
+                <label class="media-btn">
+                  <input type="file" accept="image/*, video/*" style="display: none;" class="media-upload-input" />
+                  Add Image / Video
+                </label>
+                <div class="media-preview-container"></div>
+              </div>
+            </details>
+            <div class="status-checks">
+              <label class="status-label"><input type="checkbox"> Approve</label>
+              <label class="status-label"><input type="checkbox"> Need Changes</label>
+              <label class="status-label"><input type="checkbox"> Rejected</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-card-top">
+            <div class="post-type-bar bar-edu"></div>
+            <div class="post-day-time">
+              <div class="post-day">Sunday, Apr 12</div>
+              <div class="post-time">8:00 AM</div>
+            </div>
+            <div class="post-tag tag-edu">Educate</div>
+          </div>
+          <div class="post-card-body">
+            <div class="post-title">How to Avoid Real Estate Scams</div>
+            <div class="post-desc">
+              Red flags to watch out for and what to look for in a legit
+              developer/broker.
+            </div>
+            <details class="media-collapse">
+              <summary>View Media</summary>
+              <div class="media-placeholder">
+                <label class="media-btn">
+                  <input type="file" accept="image/*, video/*" style="display: none;" class="media-upload-input" />
+                  Add Image / Video
+                </label>
+                <div class="media-preview-container"></div>
+              </div>
+            </details>
+            <div class="status-checks">
+              <label class="status-label"><input type="checkbox"> Approve</label>
+              <label class="status-label"><input type="checkbox"> Need Changes</label>
+              <label class="status-label"><input type="checkbox"> Rejected</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-block">
+      <div class="week-header">
+        <div>
+          <div class="week-label">Week 2</div>
+          <div class="week-dates">April 13 – 19, 2026</div>
+        </div>
+        <div class="week-property-badge badge-brisa">Brisa</div>
+      </div>
+      <div class="week-divider"></div>
+      <div class="posts-grid">
+        <div class="post-card">
+          <div class="post-card-top">
+            <div class="post-type-bar bar-brisa"></div>
+            <div class="post-day-time">
+              <div class="post-day">Monday, Apr 13</div>
+              <div class="post-time">7:00 AM</div>
+            </div>
+            <div class="post-tag tag-brisa-prop">Brisa</div>
+          </div>
+          <div class="post-card-body">
+            <div class="post-title">Features of Brisa</div>
+            <div class="post-desc">
+              Showcase Brisa's unit highlights, floor plans, and lifestyle
+              features.
+            </div>
+            <details class="media-collapse">
+              <summary>View Media</summary>
+              <div class="media-placeholder">
+                <label class="media-btn">
+                  <input type="file" accept="image/*, video/*" style="display: none;" class="media-upload-input" />
+                  Add Image / Video
+                </label>
+                <div class="media-preview-container"></div>
+              </div>
+            </details>
+            <div class="status-checks">
+              <label class="status-label"><input type="checkbox"> Approve</label>
+              <label class="status-label"><input type="checkbox"> Need Changes</label>
+              <label class="status-label"><input type="checkbox"> Rejected</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-card-top">
+            <div class="post-type-bar bar-brisa"></div>
+            <div class="post-day-time">
+              <div class="post-day">Friday, Apr 17</div>
+              <div class="post-time">5:00 PM</div>
+            </div>
+            <div class="post-tag tag-loc">Location</div>
+          </div>
+          <div class="post-card-body">
+            <div class="post-title">
+              Vicinity Map/Location + Announce Virtual Tour
+            </div>
+            <div class="post-desc">
+              Post location highlights. Add info about Brisa's virtual tour.
+            </div>
+            <details class="media-collapse">
+              <summary>View Media</summary>
+              <div class="media-placeholder">
+                <label class="media-btn">
+                  <input type="file" accept="image/*, video/*" style="display: none;" class="media-upload-input" />
+                  Add Image / Video
+                </label>
+                <div class="media-preview-container"></div>
+              </div>
+            </details>
+            <div class="status-checks">
+              <label class="status-label"><input type="checkbox"> Approve</label>
+              <label class="status-label"><input type="checkbox"> Need Changes</label>
+              <label class="status-label"><input type="checkbox"> Rejected</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-card-top">
+            <div class="post-type-bar bar-edu"></div>
+            <div class="post-day-time">
+              <div class="post-day">Saturday, Apr 18</div>
+              <div class="post-time">8:00 AM</div>
+            </div>
+            <div class="post-tag tag-edu">Educate</div>
+          </div>
+          <div class="post-card-body">
+            <div class="post-title">When is the Right Time to Invest?</div>
+            <div class="post-desc">
+              Market timing, life readiness, and why waiting costs more than
+              buying.
+            </div>
+            <details class="media-collapse">
+              <summary>View Media</summary>
+              <div class="media-placeholder">
+                <label class="media-btn">
+                  <input type="file" accept="image/*, video/*" style="display: none;" class="media-upload-input" />
+                  Add Image / Video
+                </label>
+                <div class="media-preview-container"></div>
+              </div>
+            </details>
+            <div class="status-checks">
+              <label class="status-label"><input type="checkbox"> Approve</label>
+              <label class="status-label"><input type="checkbox"> Need Changes</label>
+              <label class="status-label"><input type="checkbox"> Rejected</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-block">
+      <div class="week-header">
+        <div>
+          <div class="week-label">Week 3</div>
+          <div class="week-dates">April 20 – 26, 2026</div>
+        </div>
+        <div class="week-property-badge badge-athena">Athena</div>
+      </div>
+      <div class="week-divider"></div>
+      <div class="posts-grid">
+        <div class="post-card">
+          <div class="post-card-top">
+            <div class="post-type-bar bar-athena"></div>
+            <div class="post-day-time">
+              <div class="post-day">Monday, Apr 20</div>
+              <div class="post-time">7:00 AM</div>
+            </div>
+            <div class="post-tag tag-faq">FAQ</div>
+          </div>
+          <div class="post-card-body">
+            <div class="post-title">FAQs for Athena</div>
+            <div class="post-desc">
+              Answer the most common buyer questions about Athena — pricing,
+              availability, process.
+            </div>
+            <details class="media-collapse">
+              <summary>View Media</summary>
+              <div class="media-placeholder">
+                <label class="media-btn">
+                  <input type="file" accept="image/*, video/*" style="display: none;" class="media-upload-input" />
+                  Add Image / Video
+                </label>
+                <div class="media-preview-container"></div>
+              </div>
+            </details>
+            <div class="status-checks">
+              <label class="status-label"><input type="checkbox"> Approve</label>
+              <label class="status-label"><input type="checkbox"> Need Changes</label>
+              <label class="status-label"><input type="checkbox"> Rejected</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-card-top">
+            <div class="post-type-bar bar-athena"></div>
+            <div class="post-day-time">
+              <div class="post-day">Friday, Apr 24</div>
+              <div class="post-time">12:00 PM</div>
+            </div>
+            <div class="post-tag tag-appt">Appointment</div>
+          </div>
+          <div class="post-card-body">
+            <div class="post-title">Schedule a Visit</div>
+            <div class="post-desc">
+              Google Maps link, transportation options, and how to access
+              Athena's virtual tour.
+            </div>
+            <details class="media-collapse">
+              <summary>View Media</summary>
+              <div class="media-placeholder">
+                <label class="media-btn">
+                  <input type="file" accept="image/*, video/*" style="display: none;" class="media-upload-input" />
+                  Add Image / Video
+                </label>
+                <div class="media-preview-container"></div>
+              </div>
+            </details>
+            <div class="status-checks">
+              <label class="status-label"><input type="checkbox"> Approve</label>
+              <label class="status-label"><input type="checkbox"> Need Changes</label>
+              <label class="status-label"><input type="checkbox"> Rejected</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-card-top">
+            <div class="post-type-bar bar-edu"></div>
+            <div class="post-day-time">
+              <div class="post-day">Saturday, Apr 25</div>
+              <div class="post-time">8:00 AM</div>
+            </div>
+            <div class="post-tag tag-edu">Educate</div>
+          </div>
+          <div class="post-card-body">
+            <div class="post-title">What Makes the Location Great?</div>
+            <div class="post-desc">
+              Nearby schools, hospitals, transport hubs, and lifestyle draws
+              near Athena.
+            </div>
+            <details class="media-collapse">
+              <summary>View Media</summary>
+              <div class="media-placeholder">
+                <label class="media-btn">
+                  <input type="file" accept="image/*, video/*" style="display: none;" class="media-upload-input" />
+                  Add Image / Video
+                </label>
+                <div class="media-preview-container"></div>
+              </div>
+            </details>
+            <div class="status-checks">
+              <label class="status-label"><input type="checkbox"> Approve</label>
+              <label class="status-label"><input type="checkbox"> Need Changes</label>
+              <label class="status-label"><input type="checkbox"> Rejected</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-block">
+      <div class="week-header">
+        <div>
+          <div class="week-label">Week 4 — Carry-over</div>
+          <div class="week-dates">April 27 – May 3, 2026</div>
+        </div>
+        <div class="week-property-badge badge-brisa">Brisa</div>
+      </div>
+      <div class="week-divider"></div>
+      <div class="posts-grid">
+        <div class="post-card">
+          <div class="post-card-top">
+            <div class="post-type-bar bar-brisa"></div>
+            <div class="post-day-time">
+              <div class="post-day">Monday, Apr 27</div>
+              <div class="post-time">7:00 AM</div>
+            </div>
+            <div class="post-tag tag-faq">FAQ</div>
+          </div>
+          <div class="post-card-body">
+            <div class="post-title">FAQs for Brisa</div>
+            <div class="post-desc">
+              Address common questions buyers have about Brisa — units,
+              payments, move-in.
+            </div>
+            <details class="media-collapse">
+              <summary>View Media</summary>
+              <div class="media-placeholder">
+                <label class="media-btn">
+                  <input type="file" accept="image/*, video/*" style="display: none;" class="media-upload-input" />
+                  Add Image / Video
+                </label>
+                <div class="media-preview-container"></div>
+              </div>
+            </details>
+            <div class="status-checks">
+              <label class="status-label"><input type="checkbox"> Approve</label>
+              <label class="status-label"><input type="checkbox"> Need Changes</label>
+              <label class="status-label"><input type="checkbox"> Rejected</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-card-top">
+            <div class="post-type-bar bar-brisa"></div>
+            <div class="post-day-time">
+              <div class="post-day">Friday, May 1</div>
+              <div class="post-time">12:00 PM</div>
+            </div>
+            <div class="post-tag tag-appt">Appointment</div>
+          </div>
+          <div class="post-card-body">
+            <div class="post-title">Schedule a Visit</div>
+            <div class="post-desc">
+              Google Maps link, commute routes, and how to access Brisa's
+              virtual tour.
+            </div>
+            <details class="media-collapse">
+              <summary>View Media</summary>
+              <div class="media-placeholder">
+                <label class="media-btn">
+                  <input type="file" accept="image/*, video/*" style="display: none;" class="media-upload-input" />
+                  Add Image / Video
+                </label>
+                <div class="media-preview-container"></div>
+              </div>
+            </details>
+            <div class="status-checks">
+              <label class="status-label"><input type="checkbox"> Approve</label>
+              <label class="status-label"><input type="checkbox"> Need Changes</label>
+              <label class="status-label"><input type="checkbox"> Rejected</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-card-top">
+            <div class="post-type-bar bar-edu"></div>
+            <div class="post-day-time">
+              <div class="post-day">Saturday, May 2</div>
+              <div class="post-time">8:00 AM</div>
+            </div>
+            <div class="post-tag tag-edu">Educate</div>
+          </div>
+          <div class="post-card-body">
+            <div class="post-title">What Makes the Location Great?</div>
+            <div class="post-desc">
+              Accessibility, community vibe, and lifestyle highlights near
+              Brisa's location.
+            </div>
+            <details class="media-collapse">
+              <summary>View Media</summary>
+              <div class="media-placeholder">
+                <label class="media-btn">
+                  <input type="file" accept="image/*, video/*" style="display: none;" class="media-upload-input" />
+                  Add Image / Video
+                </label>
+                <div class="media-preview-container"></div>
+              </div>
+            </details>
+            <div class="status-checks">
+              <label class="status-label"><input type="checkbox"> Approve</label>
+              <label class="status-label"><input type="checkbox"> Need Changes</label>
+              <label class="status-label"><input type="checkbox"> Rejected</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cal-footer">
+    <div class="footer-brand">REIGN</div>
+    <div class="footer-note">
+      16 posts across 4 weeks &bull; Athena &amp; Brisa &bull; April – May 2026
+    </div>
+  </div>
+
+  <div id="imageViewerModal" class="viewer-modal">
+    <span class="viewer-close">&times;</span>
+    <div class="viewer-img-container">
+      <img id="viewerImage" class="viewer-content" />
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Media Upload Preview Logic
+    const fileInputs = document.querySelectorAll(".media-upload-input");
+    
+    // Viewer Logic Variables
+    const viewerModal = document.getElementById("imageViewerModal");
+    const viewerImg = document.getElementById("viewerImage");
+    const closeBtn = document.querySelector(".viewer-close");
+    
+    let currentZoom = 1;
+    let isDragging = false;
+    let startX, startY, translateX = 0, translateY = 0;
+
+    // Reset viewer transform
+    function resetViewer() {
+      currentZoom = 1;
+      translateX = 0;
+      translateY = 0;
+      viewerImg.style.transform = `translate(0px, 0px) scale(1)`;
+    }
+
+    // Close viewer
+    function closeViewer() {
+      viewerModal.style.display = "none";
+      resetViewer();
+    }
+
+    // Close event listeners
+    closeBtn.addEventListener("click", closeViewer);
+    viewerModal.addEventListener("click", (e) => {
+      if (e.target === viewerModal || e.target === document.querySelector(".viewer-img-container")) {
+        closeViewer();
+      }
+    });
+
+    // Handle Wheel Zooming
+    viewerImg.addEventListener("wheel", (e) => {
+      e.preventDefault(); // Prevent page scroll
+      const zoomStep = 0.15;
+      if (e.deltaY < 0) {
+        currentZoom += zoomStep; // Scroll up -> Zoom in
+      } else {
+        currentZoom -= zoomStep; // Scroll down -> Zoom out
+      }
+      // Limit min and max zoom
+      currentZoom = Math.max(0.5, Math.min(currentZoom, 6));
+      viewerImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${currentZoom})`;
+    });
+
+    // Handle Panning (Click & Drag)
+    viewerImg.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      isDragging = true;
+      startX = e.clientX - translateX;
+      startY = e.clientY - translateY;
+    });
+
+    window.addEventListener("mouseup", () => {
+      isDragging = false;
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      translateX = e.clientX - startX;
+      translateY = e.clientY - startY;
+      viewerImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${currentZoom})`;
+    });
+
+    // Generate previews when a file is selected
+    fileInputs.forEach((input) => {
+      input.addEventListener("change", function (event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const placeholder = this.closest(".media-placeholder");
+        const previewContainer = placeholder.querySelector(".media-preview-container");
+
+        // Clear existing preview
+        previewContainer.innerHTML = "";
+        const fileURL = URL.createObjectURL(file);
+
+        if (file.type.startsWith("image/")) {
+          const img = document.createElement("img");
+          img.src = fileURL;
+          img.title = "Click to enlarge";
+          
+          // Open Modal on Click
+          img.addEventListener("click", function () {
+            viewerImg.src = this.src;
+            viewerModal.style.display = "flex";
+            resetViewer();
+          });
+          
+          previewContainer.appendChild(img);
+        } else if (file.type.startsWith("video/")) {
+          const video = document.createElement("video");
+          video.src = fileURL;
+          video.controls = true;
+          previewContainer.appendChild(video);
+        }
+      });
+    });
+  });
+</script>
